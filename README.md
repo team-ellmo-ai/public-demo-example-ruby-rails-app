@@ -41,7 +41,7 @@ The settings this demo shows, in `config/initializers/ellmo.rb`:
 
 | Setting | Default | Here |
 |---|---|---|
-| `visitor_cookie` | `false` | `ELLMO_VISITOR_COOKIE=true` turns on the first-party `ellmo_ext_vid` cookie that recognizes returning visitors, and sends its ID with page views. Off, no visitor ID is sent, even from a cookie the visitor already has. A callable can wait for consent instead. |
+| `visitor_cookie` | `false` | `ELLMO_VISITOR_COOKIE=true` turns on the first-party `ellmo_ext_vid` cookie, holding a random ID sent with each visitor's page views. Off, no visitor ID is sent, even from a cookie the visitor already has. A callable can wait for consent instead. |
 | `report_visits` | `true` | `ELLMO_REPORT_VISITS=false` stops page views. Pages still get content. |
 | `forward_headers` | `false` | Only a few request headers are sent to eLLMo (`User-Agent`, `Referer`, `Accept`, `Accept-Language`, your host, country and city) unless you turn this on. |
 | `forward_cookies` | `false` | Your visitors' `Cookie` header (your session cookies) is never sent to eLLMo unless you turn this on. |
