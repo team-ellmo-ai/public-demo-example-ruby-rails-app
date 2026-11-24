@@ -20,9 +20,9 @@ EllmoAi.configure do |config|
   # active schema for crawlers that run JavaScript. Can cost you your own rich results.
   # config.hide_other_json_ld = true
 
-  # A first-party cookie (ellmo_ext_vid, a random ID) so returning visitors are recognized. Off by
-  # default: no cookie, and no visitor ID is sent. Turn it on for every visitor, or only for
-  # visitors who consented:
+  # A first-party cookie (ellmo_ext_vid) for each visitor, holding a random ID sent with their
+  # page views. Off by default: no cookie, and no visitor ID is sent. Turn it on for every
+  # visitor, or only for visitors who consented:
   # config.visitor_cookie = true
   # config.visitor_cookie = ->(request) { request.cookies["cookie_consent"] == "yes" }
 
