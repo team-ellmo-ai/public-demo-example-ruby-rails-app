@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 (2026-11-23)
+
+- Wording only, no code changes. The README and the comment the install generator writes into `config/initializers/ellmo.rb` say what the visitor cookie does: it holds a random ID, sent with that visitor's page views.
+
 ## 0.2.1 (2026-11-20)
 
 - README: the install steps work. The gem isn't on RubyGems, so `bundle add ellmo-ai-rails` alone failed. The README now downloads the gem file, checks its SHA-256 checksum, vendors it and points Bundler at it, and links to the install guide. A new "If the install fails" section covers a checksum that doesn't match and the Ruby 4.0 `logger` error.

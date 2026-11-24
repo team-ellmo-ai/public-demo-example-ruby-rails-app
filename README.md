@@ -16,17 +16,17 @@ It's also where you download **`ellmo-ai-rails`**, eLLMo's gem for Rails apps. S
 
 ## Download the eLLMo Rails gem
 
-[`dist/ellmo-ai-rails-0.2.1.gem`](dist/ellmo-ai-rails-0.2.1.gem) adds eLLMo's content (schema.org structured data and semantic HTML) to the HTML your Rails app serves, so search engines and AI assistants understand your pages. It also reports page views, AI crawler visits included, to eLLMo in the background. It works with Rails 6.1+ and any Rack app on Ruby 3.2+.
+[`dist/ellmo-ai-rails-0.2.2.gem`](dist/ellmo-ai-rails-0.2.2.gem) adds eLLMo's content (schema.org structured data and semantic HTML) to the HTML your Rails app serves, so search engines and AI assistants understand your pages. It also reports page views, AI crawler visits included, to eLLMo in the background. It works with Rails 6.1+ and any Rack app on Ruby 3.2+.
 
 The gem is included with an eLLMo AI subscription, and you need the client ID eLLMo issues for your site. Install it by following the [Rails SDK docs](https://docs.tryellmo.ai/developers/rails/overview?utm_source=github&utm_medium=repo&utm_campaign=public-demo-example-ruby-rails-app).
 
-SHA-256 of `ellmo-ai-rails-0.2.1.gem`:
+SHA-256 of `ellmo-ai-rails-0.2.2.gem`:
 
 ```text
-d37f731f8f1581da0b45a8003ecbdb53de4d5a238d170fa804d729fd0853c487
+8dfff2d466a150ac1bdaff5ac53df51f80d105a08ac91aab134f730f9bdb80b1
 ```
 
-This demo app has the gem installed: it is vendored in `vendor/gems/ellmo-ai-rails-0.2.1`, and `config/initializers/ellmo.rb` reads the client ID from `ELLMO_CLIENT_ID`.
+This demo app has the gem installed: it is vendored in `vendor/gems/ellmo-ai-rails-0.2.2`, and `config/initializers/ellmo.rb` reads the client ID from `ELLMO_CLIENT_ID`.
 
 ## eLLMo in this app
 
@@ -41,7 +41,7 @@ The settings this demo shows, in `config/initializers/ellmo.rb`:
 
 | Setting | Default | Here |
 |---|---|---|
-| `visitor_cookie` | `false` | `ELLMO_VISITOR_COOKIE=true` turns on the first-party `ellmo_ext_vid` cookie that recognizes returning visitors, and sends its ID with page views. Off, no visitor ID is sent, even from a cookie the visitor already has. A callable can wait for consent instead. |
+| `visitor_cookie` | `false` | `ELLMO_VISITOR_COOKIE=true` turns on the first-party `ellmo_ext_vid` cookie, holding a random ID sent with each visitor's page views. Off, no visitor ID is sent, even from a cookie the visitor already has. A callable can wait for consent instead. |
 | `report_visits` | `true` | `ELLMO_REPORT_VISITS=false` stops page views. Pages still get content. |
 | `forward_headers` | `false` | Only a few request headers are sent to eLLMo (`User-Agent`, `Referer`, `Accept`, `Accept-Language`, your host, country and city) unless you turn this on. |
 | `forward_cookies` | `false` | Your visitors' `Cookie` header (your session cookies) is never sent to eLLMo unless you turn this on. |
