@@ -32,7 +32,7 @@ This demo app has the gem installed: it is vendored in `vendor/gems/ellmo-ai-rai
 
 With a client ID, every Tasks page the app serves gets eLLMo's content, with no template changes:
 
-- **Structured data** (schema.org JSON-LD) just before `</head>`.
+- **Structured data** (schema.org JSON-LD) right after `<head>`.
 - **Semantic HTML** right after `<body>`.
 
 Page views are queued and sent to eLLMo from a background thread, in batches, so they never slow a page down. JSON responses (`/tasks.json`), files (`/robots.txt`) and the health check (`/up`) are left alone.
