@@ -67,4 +67,4 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "ellmo-ai-rails", "~> 0.2.2", path: "vendor/gems/ellmo-ai-rails-0.2.2"
+gem "ellmo-ai-rails", "~> 0.3.0", path: "vendor/gems/ellmo-ai-rails-0.3.0"

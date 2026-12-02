@@ -18,7 +18,7 @@ module Ellmo
       def show_next_steps
         say "\neLLMo AI is installed. Pages now get eLLMo content and page views are reported."
         say "Set ELLMO_CLIENT_ID in production if you didn't pass a client ID." unless client_id
-        say "Optional: put <%= ellmo_structured %> in <head> and <%= ellmo_semantic %> in <body> to choose where content goes."
+        say "Optional: put <%= ellmo_structured %> first in <head> (after <meta charset>) and <%= ellmo_semantic %> first in <body> to choose where content goes."
       end
     end
   end

@@ -27,8 +27,8 @@ module EllmoAi
     attr_accessor :fetch_timeout   # seconds per content API call (3.0)
     attr_accessor :error_backoff   # seconds before retrying after the API failed (60)
     attr_accessor :max_refreshes   # content fetches in flight at once, per process (8)
-    # In the browser, hide the page's other JSON-LD when eLLMo's is present (default false).
-    # Only JavaScript-running consumers see the change; it can cost the page its own rich results.
+    # In the browser, hide the page's other JSON-LD when eLLMo's is present (default true; set
+    # false to leave it alone). Only JavaScript-running consumers see the change.
     attr_accessor :hide_other_json_ld
 
     # Visits
@@ -82,7 +82,7 @@ module EllmoAi
       @fetch_timeout = 3.0
       @error_backoff = 60
       @max_refreshes = 8
-      @hide_other_json_ld = false
+      @hide_other_json_ld = true
       @report_visits = true
       @visitor_cookie = false
       @forward_cookies = false
