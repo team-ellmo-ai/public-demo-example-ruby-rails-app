@@ -28,7 +28,7 @@ class EllmoTest < ActionDispatch::IntegrationTest
     get "/tasks", headers: browser
 
     assert_response :ok
-    assert_includes response.body, "#{FakeEllmo::STRUCTURED}</head>", "structured data at the end of <head>"
+    assert_includes response.body, "<head>#{FakeEllmo::STRUCTURED}", "structured data first in <head>"
     assert_match(%r{<body[^>]*>\s*#{Regexp.escape(FakeEllmo::SEMANTIC)}}, response.body, "semantic HTML at the top of <body>")
     assert_no_visitor_cookie
 
@@ -45,6 +45,15 @@ class EllmoTest < ActionDispatch::IntegrationTest
     # Off means off: a visitor who already has the cookie gets no visitor ID either
     get "/tasks", headers: browser.merge("Cookie" => "ellmo_ext_vid=returning-visitor-1")
     assert_nil wait_for_page_views(2).last["visitorId"]
+  end
+
+  test "hide_other_json_ld (the default is on) tags eLLMo's JSON-LD and adds the script that hides the page's other JSON-LD" do
+    configure_ellmo { |c| c.hide_other_json_ld = true }
+
+    get "/tasks", headers: browser
+
+    assert_includes response.body, 'type="application/ld+json" data-ellmo-schema>'
+    assert_includes response.body, "data-ellmo-cleanup"
   end
 
   test "visitor cookie on: first-time visitors get ellmo_ext_vid, and page views carry it" do
@@ -155,6 +164,7 @@ class EllmoTest < ActionDispatch::IntegrationTest
       c.report_visits = true
       c.visitor_cookie = true
       c.forward_cookies = false
+      c.hide_other_json_ld = false # the gem's default is on; most tests look at the content alone
       yield c if block_given?
     end
   end
