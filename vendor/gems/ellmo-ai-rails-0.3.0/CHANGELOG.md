@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (2026-12-01)
+
+- eLLMo's structured data now goes right after the opening `<head>` tag (after a leading `<meta charset>`, so the charset stays in the first 1024 bytes), not before `</head>`. A page with no `<head>` tag still gets it before `</head>`. The semantic HTML still goes right after `<body>`. Helper users: put `ellmo_structured` first in `<head>` and `ellmo_semantic` first in `<body>`.
+- `config.hide_other_json_ld` now defaults to `true`: eLLMo's JSON-LD is tagged `data-ellmo-schema` and the page's other JSON-LD is hidden in the browser while eLLMo's is present. Set `config.hide_other_json_ld = false` to leave your JSON-LD alone.
+
 ## 0.2.2 (2026-11-23)
 
 - Wording only, no code changes. The README and the comment the install generator writes into `config/initializers/ellmo.rb` say what the visitor cookie does: it holds a random ID, sent with that visitor's page views.

@@ -24,8 +24,8 @@ EllmoAi.configure do |config|
   # config.cold_wait = 1.0
 
   # In the browser, hide your pages' other JSON-LD when eLLMo's is present, so eLLMo's is the only
-  # active schema for crawlers that run JavaScript. Can cost you your own rich results.
-  # config.hide_other_json_ld = true
+  # active schema for crawlers that run JavaScript. On by default; false leaves your JSON-LD alone.
+  # config.hide_other_json_ld = false
 
   # What's shared about each visitor. By default: a few request headers (User-Agent, Referer,
   # Accept, Accept-Language, your host, country and city), no cookies, and a truncated IP.

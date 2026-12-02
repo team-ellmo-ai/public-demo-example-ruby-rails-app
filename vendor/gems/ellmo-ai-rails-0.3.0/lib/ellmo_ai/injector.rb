@@ -2,13 +2,19 @@
 
 module EllmoAi
   # Puts content into an HTML document, the same way the eLLMo edge workers do:
-  # structured data at <!--ELLMO_JSONLD--> or else before </head>; semantic HTML at
+  # structured data at <!--ELLMO_JSONLD--> or else right after the opening <head> tag (after a
+  # leading <meta charset>, which browsers only look for in the first 1024 bytes), or before
+  # </head> when the page has no <head> tag; semantic HTML at
   # <!--ELLMO_SUMMARY--> or else right after the opening <body> tag. A piece with no place
   # to go is left out; the page is never otherwise changed.
   module Injector
     JSONLD_MARKER = "<!--ELLMO_JSONLD-->"
     SUMMARY_MARKER = "<!--ELLMO_SUMMARY-->"
     HEAD_CLOSE = %r{</head\s*>}i
+    # <head ...>, with quoted attribute values that may contain ">"
+    HEAD_OPEN = %r{<head(?=[\s>/])(?:[^>"']|"[^"]*"|'[^']*')*>}i
+    # A <meta charset> or <meta http-equiv="Content-Type"> straight after <head>
+    LEADING_CHARSET = /\A\s*<meta\b[^>]*?(?:charset\s*=|http-equiv\s*=\s*["']?content-type)[^>]*>/i
     # <body ...>, with quoted attribute values that may contain ">"
     BODY_OPEN = /<body\b(?:[^>"']|"[^"]*"|'[^']*')*>/i
     # Where </head> or <body> may appear without being the page's own: comments (including IE
@@ -28,6 +34,12 @@ module EllmoAi
       if structured
         if html.include?(JSONLD_MARKER)
           html = html.sub(JSONLD_MARKER) { structured }
+          changed = true
+        elsif (at = find(html, HEAD_OPEN))
+          after = at.end(0)
+          charset = html[after..][LEADING_CHARSET]
+          after += charset.length if charset
+          html = html.dup.insert(after, structured)
           changed = true
         elsif (at = find(html, HEAD_CLOSE))
           html = html.dup.insert(at.begin(0), structured)
